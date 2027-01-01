@@ -1,0 +1,101 @@
+import type { GlomerulusInfo, OdorantProfile } from '../types/brain';
+
+export const GLOMERULI: GlomerulusInfo[] = [
+  { id: 'DM1', receptor: 'Or42b', valence: 'attractive', role: 'Elma sirkesi & fermantasyon çekici merkezi' },
+  { id: 'DM2', receptor: 'Or22a', valence: 'attractive', role: 'Olgun meyve esterleri (muz, ananas)' },
+  { id: 'DM4', receptor: 'Or59b', valence: 'attractive', role: 'Meyve asetatları / besin arama' },
+  { id: 'VA2', receptor: 'Or92a', valence: 'attractive', role: 'Maya & diasetil (gıda işareti)' },
+  { id: 'DM5', receptor: 'Or85a', valence: 'aversive', role: 'Yüksek konsantrasyon uyarısı / kaçınma' },
+  { id: 'V', receptor: 'Gr21a/Gr63a', valence: 'aversive', role: 'CO₂ stres ve tehlike alarmı' },
+  { id: 'DA2', receptor: 'Or56a', valence: 'aversive', role: 'Geosmin (küf / toksik bakteri özel hattı)' },
+  { id: 'DL5', receptor: 'Or7a', valence: 'aversive', role: 'Benzaldehit / itici uçucu kimyasallar' },
+  { id: 'DA1', receptor: 'Or67d', valence: 'social', role: 'cVA feromonu (sosyal / kur davranışı)' },
+  { id: 'DC2', receptor: 'Or13a', valence: 'neutral', role: 'Bitkisel alkoller / ortam keşfi' },
+];
+
+export const DOOR_ODORANTS: OdorantProfile[] = [
+  {
+    id: 'vinegar',
+    name: 'Elma Sirkesi',
+    chemical: 'Asetik Asit + Etil Asetat',
+    cas: '64-19-7',
+    color: '#fbbf24',
+    innateValence: 0.88,
+    description: 'Fermente gıda kokusu. DM1 (Or42b) ve VA2 glomerüllerini güçlü ateşler.',
+    responses: { DM1: 0.96, DM2: 0.42, DM4: 0.65, VA2: 0.82, DM5: 0.12, V: 0.04, DA2: 0.02, DL5: 0.05, DA1: 0.03, DC2: 0.25 },
+  },
+  {
+    id: 'banana',
+    name: 'Olgun Muz',
+    chemical: 'İzoamil Asetat',
+    cas: '123-92-2',
+    color: '#fde047',
+    innateValence: 0.82,
+    description: 'Klasik meyve esteri. DM2 (Or22a) ve DM4 reseptörlerini yüksek şiddette uyarır.',
+    responses: { DM1: 0.62, DM2: 0.95, DM4: 0.88, VA2: 0.54, DM5: 0.18, V: 0.02, DA2: 0.01, DL5: 0.08, DA1: 0.02, DC2: 0.34 },
+  },
+  {
+    id: 'geosmin',
+    name: 'Küflü Meyve',
+    chemical: 'Geosmin',
+    cas: '19700-21-1',
+    color: '#a855f7',
+    innateValence: -0.95,
+    description: 'Toksik bakteri/küf işareti. Yalnızca DA2 (Or56a) özel hattını ateşleyip anında kaçış başlatır.',
+    responses: { DM1: 0.02, DM2: 0.03, DM4: 0.02, VA2: 0.02, DM5: 0.15, V: 0.08, DA2: 0.98, DL5: 0.22, DA1: 0.01, DC2: 0.05 },
+  },
+  {
+    id: 'co2',
+    name: 'CO₂ Alarmı',
+    chemical: 'Karbondioksit',
+    cas: '124-38-9',
+    color: '#ef4444',
+    innateValence: -0.85,
+    description: 'Stresli sineklerin salgıladığı tehlike sinyali. V glomerülünü (Gr21a/Gr63a) uyarır.',
+    responses: { DM1: 0.03, DM2: 0.02, DM4: 0.02, VA2: 0.04, DM5: 0.25, V: 0.97, DA2: 0.05, DL5: 0.18, DA1: 0.02, DC2: 0.04 },
+  },
+  {
+    id: 'benzaldehyde',
+    name: 'Acı Badem',
+    chemical: 'Benzaldehit',
+    cas: '100-52-7',
+    color: '#fb7185',
+    innateValence: -0.68,
+    description: 'Laboratuvar itici kimyasalı. DL5 ve DM5 üzerinden güçlü kaçınma tetikler.',
+    responses: { DM1: 0.08, DM2: 0.14, DM4: 0.11, VA2: 0.06, DM5: 0.78, V: 0.15, DA2: 0.12, DL5: 0.94, DA1: 0.04, DC2: 0.30 },
+  },
+  {
+    id: 'mint',
+    name: 'Nane / Mentol',
+    chemical: 'L-Mentol + Ökaliptol',
+    cas: '2216-51-5',
+    color: '#2dd4bf',
+    innateValence: -0.45,
+    description: 'Bitkisel kovucu terpen. Orta düzey itici ve keşif nöronlarını birlikte uyarır.',
+    responses: { DM1: 0.05, DM2: 0.09, DM4: 0.06, VA2: 0.08, DM5: 0.56, V: 0.20, DA2: 0.18, DL5: 0.68, DA1: 0.05, DC2: 0.72 },
+  },
+  {
+    id: 'coffee',
+    name: 'Kavrulmuş Kahve',
+    chemical: 'Furfuril Merkaptan',
+    cas: '98-02-2',
+    color: '#f59e0b',
+    innateValence: 0.18,
+    description: 'Karmaşık aroma — hem merak (DC2) hem besin (VA2) hem de hafif uyarı üretir.',
+    responses: { DM1: 0.34, DM2: 0.28, DM4: 0.31, VA2: 0.48, DM5: 0.36, V: 0.12, DA2: 0.08, DL5: 0.29, DA1: 0.04, DC2: 0.84 },
+  },
+  {
+    id: 'cva',
+    name: 'cVA Feromonu',
+    chemical: '11-cis-Vaccenyl Acetate',
+    cas: '6186-98-7',
+    color: '#ec4899',
+    innateValence: 0.35,
+    description: 'Sosyal ve kur yapma feromonu. DA1 (Or67d) glomerülünü yüksek seçicilikle ateşler.',
+    responses: { DM1: 0.04, DM2: 0.05, DM4: 0.03, VA2: 0.05, DM5: 0.08, V: 0.03, DA2: 0.02, DL5: 0.06, DA1: 0.96, DC2: 0.18 },
+  },
+];
+
+export function getOdorantById(id: string): OdorantProfile {
+  return DOOR_ODORANTS.find((o) => o.id === id) ?? DOOR_ODORANTS[0];
+}
